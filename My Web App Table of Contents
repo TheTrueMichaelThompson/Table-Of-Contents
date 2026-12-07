@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="My Apps">
+<meta name="theme-color" content="#0a0b0d">
+<meta name="color-scheme" content="dark">
+<title>My Apps</title>
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAACcklEQVR4Xu3cTU7jMACA0YJYTcVduOGIG3KZ2bPoBomm46/pjxO9t8WoTut+sRI1L3+O7wc459XbwhKLA4uDTjlQDjrlQDnolAPloFMOlINOOVAOOuVAOeiUA+WgUw6Ug045UA465UA56JQD5aBTDpSDTjlQDjrlQDnolAPloFMOlINOOVAOOuVAOeiUA+Wge+v/MoV/fz9+z+P4+fXcyc05q6u9bO7x1mc/gJ+eskTmnNVK9hzsZc/x3y/o4TA05rbmnNV6ysFeysEjKQfKQaccKAedcqAcdMrBorluvO3sxtUFmzjSWRbHhSvQpz895XbaPWzoSJ1WmHtDutcbV79t60iVg7nLwZyUA+WgUw6Ug045UA465UA56JQD5aBTDpSDTjlQDjrlQDnolAPloFMOlINOOVAOOuVAOeiUg0V3fLz1yO9CuYk7PYJAObDnoFMOlINOOVAOOuVAOejueBFs3ODlsuPn1/jI8Vdfb3xW4yPXz2o9pxWcVuiUA+WgUw6Ug045UA465UA56JQD5aBTDpSDTjlQDjrlQDnolAPloFMOlINOOVAOOuVAOeiUg7nLMfK8s5Ex8xs5ipExj6EcLHqb5L05fV3O/gh9nm/STWzoSGdZHCc7WwcXbOJInVaYe0PKnJQD5aBTDpSDTjlQDjrlYC/lGLmwODLmtkZecWTMbJSDRVM83voKc96im3NWV9vq4uABnFbYy4aUR1IOlINOOVAOOuVAOeiUA+WgUw6Ug045UA465UA56JQD5aBTDpSDTjlQDjrlQDnolAPloFMOlINOOVAOOuVAOeiUA+WgUw6Ug045UA465UA56L4B9yNV8RbXqaQAAAAASUVORK5CYII=">
+<style>
+:root{--bg:#0a0b0d;--card:#14161a;--card2:#1b1e24;--line:#272b33;--text:#eceef1;--muted:#8a919c;--dim:#5d636d;
+  --accent:#ff8a3d;--accent-soft:rgba(255,138,61,.14)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--text)}
+body{font:16px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;-webkit-text-size-adjust:100%;
+  padding:calc(18px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) calc(28px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+.wrap{max-width:900px;margin:0 auto}
+header{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:6px 4px 18px}
+.lbl{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
+h1{font-size:34px;font-weight:750;letter-spacing:-.02em;margin:2px 0 0;line-height:1.05}
+.qrbtn{flex:none;width:44px;height:44px;border-radius:12px;border:0;background:var(--card);color:var(--accent);display:grid;place-items:center}
+.grid{display:grid;grid-template-columns:1fr;gap:10px}
+@media (min-width:640px){.grid{grid-template-columns:1fr 1fr}}
+.app{display:flex;align-items:center;gap:14px;background:var(--card);border-radius:16px;padding:14px;color:inherit;text-decoration:none;min-height:76px}
+.app:active{background:var(--card2)}
+.ico{flex:none;width:48px;height:48px;border-radius:12px;background:var(--accent-soft);display:grid;place-items:center;font-size:24px}
+.txt{flex:1;min-width:0}
+.name{font-size:17px;font-weight:700}
+.desc{font-size:13px;color:var(--muted);margin-top:2px}
+.chev{flex:none;color:var(--dim);font-size:22px}
+.count{font-size:13px;color:var(--muted);margin:18px 4px 0;text-align:center}
+.sheet{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.78);display:none;align-items:center;justify-content:center;padding:20px}
+.sheet.on{display:flex}
+.box{background:var(--card);border-radius:20px;padding:20px;width:100%;max-width:360px;text-align:center}
+.box h3{margin:0 0 4px;font-size:20px}
+.note{font-size:13px;color:var(--muted);margin:0}
+#qr{background:#fff;border-radius:14px;padding:16px;margin:14px 0 10px;aspect-ratio:1;display:grid;place-items:center;color:#555;font-size:14px}
+#qr svg{width:100%;height:100%;display:block}
+.url{font-size:12px;color:var(--muted);word-break:break-all;margin-bottom:14px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.btn{border:1px solid var(--line);background:var(--card2);border-radius:10px;padding:12px 0;font:inherit;font-size:14px;font-weight:600;color:var(--text)}
+.btn.pri{background:var(--accent);color:#140a03;border-color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <div class="lbl">Vibe-coded projects</div>
+      <h1>My Apps</h1>
+    </div>
+    <button class="qrbtn" id="shareBtn" aria-label="Share this page with a QR code">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg>
+    </button>
+  </header>
+  <div class="grid" id="list"></div>
+  <p class="count" id="count"></p>
+</div>
+
+<div class="sheet" id="sheet">
+  <div class="box">
+    <h3>Share My Apps</h3>
+    <p class="note">Point an iPhone camera at this code to open the list.</p>
+    <div id="qr">Loading…</div>
+    <div class="url" id="shareUrl"></div>
+    <div class="row2">
+      <button class="btn" id="copyBtn">Copy link</button>
+      <button class="btn pri" id="closeBtn">Done</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js" defer></script>
+<script>
+/* =====================================================================
+   YOUR APPS — this is the only part you need to edit.
+   One line per app. "repo" is the repository's exact name on GitHub.
+   To add an app, copy a line, paste it below, and change the text.
+   ===================================================================== */
+const APPS = [
+  { name: "Sets & Reps Finder", repo: "FA1RM", icon: "🏋️", desc: "Fatigue Adjusted 1RM and working weights" },
+  // { name: "My Next App", repo: "my-next-app", icon: "✨", desc: "What it does" },
+];
+/* ===================================================================== */
+
+(() => {
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  $('list').innerHTML = APPS.map(a => `
+    <a class="app" href="/${encodeURIComponent(a.repo)}/">
+      <span class="ico">${esc(a.icon || '•')}</span>
+      <span class="txt"><span class="name">${esc(a.name)}</span>${a.desc ? `<div class="desc">${esc(a.desc)}</div>` : ''}</span>
+      <span class="chev">›</span>
+    </a>`).join('');
+  $('count').textContent = `${APPS.length} app${APPS.length === 1 ? '' : 's'}`;
+
+  const pageUrl = location.origin + location.pathname;
+  $('shareBtn').addEventListener('click', () => {
+    $('shareUrl').textContent = pageUrl;
+    if (window.qrcode) {
+      const q = qrcode(0, 'M'); q.addData(pageUrl); q.make();
+      $('qr').innerHTML = q.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
+    } else $('qr').textContent = "Couldn't load the QR code. Check your connection, or use Copy link.";
+    $('sheet').classList.add('on');
+  });
+  $('closeBtn').addEventListener('click', () => $('sheet').classList.remove('on'));
+  $('sheet').addEventListener('click', e => { if (e.target.id === 'sheet') $('sheet').classList.remove('on'); });
+  $('copyBtn').addEventListener('click', async e => {
+    const b = e.currentTarget;
+    try { await navigator.clipboard.writeText(pageUrl); b.textContent = 'Copied!'; } catch { b.textContent = 'Copy failed'; }
+    setTimeout(() => b.textContent = 'Copy link', 1500);
+  });
+})();
+</script>
+</body>
+</html>
